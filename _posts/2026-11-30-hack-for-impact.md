@@ -2,8 +2,8 @@
 layout: post
 title: "Our Research Software Engineers Hack for Social Impact"
 author: Farhad Allian with Edwin Brown, Shaun Donnelly & Joe Heffer
-slug: 2026-11-19-hack-for-impact
-date: 2026-11-19 12:00:00 UTC
+slug: 2026-11-30-hack-for-impact
+date: 2026-11-30 12:00:00 UTC
 tags:
     - AI
     - Hackathon
@@ -22,7 +22,7 @@ On Friday 13 November, four Research Software Engineers (RSE) from [Research & I
 Our team (democratically elected as "Dependency Hell's Angels") consisted of [Joe Heffer](https://heffer.info/), [Edwin Brown](https://rse.shef.ac.uk/contact/edwin-brown/), [Shaun Donnelly](https://rse.shef.ac.uk/contact/shaun-donnelly/) and [Farhad Allian](https://www.farhadallian.co.uk/). Our initial goal before the event was to get together and brainstorm potential problems that could be solved using agentic systems aligned with the hackathon's three themes, namely: economic systems, public services and urban operations. In the end, we identified a common issue residents face with reporting street problems in Sheffield. For instance, [Sheffield City Council's 2025-26 Complaint Service Improvement Plan](https://democracy.sheffield.gov.uk/mgConvert2PDF.aspx?ID=78987) report highlighted challenges in logging and tracking residents' issues using their existing digital systems. Relatedly, [the Sheffield City Council Report Road and Pavement Problems hub](https://www.sheffield.gov.uk/roads-pavements/report-problems) divides reporting street problems into seven separate categories (including potholes, plants/trees, flooding/drains, spillages, bridges/walls, traffic lights, and streetlights). Residents must also use this hub to determine if a specific road is managed by [National Highways](https://www.sheffield.gov.uk/roads-pavements/report-problems/report-road-problems), or if a water issue belongs to the local water company or the [Environment Agency](https://www.sheffield.gov.uk/roads-pavements/report-problems/flooding-blocked-road-drains) before reporting a problem. Therefore, the common denominator for both these problems is the lack of a cohesive workflow that residents can readily use with minimal effort to report their street problems, and a prioritisation mechanism in place for the city's council to sort and direct those reports to the relevant services. To tackle these issues, our team designed and developed **Council Triagent** - an agentic triage system that allows residents to report a street problem in their own words, works out who is responsible, files the report, and ultimately helps the council to prioritise each issue.
 
 <figure class="text-center">
-  <img src="/assets/images/2026-11-19-hack-for-impact/team.jpg" alt="The four team members at NVIDIA Hack for Impact Sheffield" class="img-fluid d-block mx-auto" style="max-width: 400px;"/>
+  <img src="/assets/images/2026-11-30-hack-for-impact/team.jpg" alt="The four team members at NVIDIA Hack for Impact Sheffield" class="img-fluid d-block mx-auto" style="max-width: 400px;"/>
   <figcaption style="font-weight: normal; margin-top: 0.75rem;"><strong>Figure 1:</strong> Dependency Hell's Angels at NVIDIA Hack for Impact Sheffield.</figcaption>
 </figure>
 
@@ -31,14 +31,14 @@ Our team (democratically elected as "Dependency Hell's Angels") consisted of [Jo
 On a surface level, the Council Triagent has two main components to it: a chat interface for residents to report their street problems, and separately a triage system with a live dashboard for the council to prioritise those problems. On the resident side, the workflow consists of the user initially describing the problem in their own words, and can optionally attach a photo or drop a pin on a map. The agent then clarifies the scope of the problem (for example, roughly how deep a reported pothole is), reasons who is responsible for that road, assesses the severity of the problem against the rules on the council's own reporting forms, and then files the report with a reference number. If the problem belongs to someone other than the council, such as National Highways, the DVLA or the police, the agent tells the resident who to contact instead. If the problem is urgent, the resident is advised to phone the council straight away.
 
 <figure class="text-center">
-  <a href="/assets/images/2026-11-19-hack-for-impact/chat.png"><img src="/assets/images/2026-11-19-hack-for-impact/chat.png" alt="Council Triagent chat interface showing a resident reporting a problem" class="img-fluid d-block mx-auto" style="max-width: 650px;"/></a>
+  <a href="/assets/images/2026-11-30-hack-for-impact/chat.png"><img src="/assets/images/2026-11-30-hack-for-impact/chat.png" alt="Council Triagent chat interface showing a resident reporting a problem" class="img-fluid d-block mx-auto" style="max-width: 650px;"/></a>
   <figcaption style="font-weight: normal; margin-top: 0.75rem;"><strong>Figure 2:</strong> The resident chat interface. Here, a 5 cm pothole on Fargate is reported, filed with a reference number, and flagged as an emergency.</figcaption>
 </figure>
 
 On the council side, every report appears on a dashboard and is assigned a suggested priority from P1 (Emergency) to P4 (Low), along with the reasons for that decision in plain English. Reports of the same problem made within a short distance and time of each other are grouped together on a map, so that a pothole reported by three different residents becomes a single job that moves up the queue, rather than three separate reports for staff to cross-check by hand.
 
 <figure class="text-center">
-  <a href="/assets/images/2026-11-19-hack-for-impact/dashboard.png"><img src="/assets/images/2026-11-19-hack-for-impact/dashboard.png" alt="Council Triagent dashboard showing reports by priority" class="img-fluid d-block mx-auto"/></a>
+  <a href="/assets/images/2026-11-30-hack-for-impact/dashboard.png"><img src="/assets/images/2026-11-30-hack-for-impact/dashboard.png" alt="Council Triagent dashboard showing reports by priority" class="img-fluid d-block mx-auto"/></a>
   <figcaption style="font-weight: normal; margin-top: 0.75rem;"><strong>Figure 3:</strong> The council triage dashboard, showing reports by priority, submissions per hour and reports by problem type.</figcaption>
 </figure>
 
@@ -51,7 +51,7 @@ Since many councils only accept reports through web forms, we also built a brows
 Rather than building a general-purpose chatbot, the Council Triagent is an agentic system, with access to a set of tools, each of which carries out one well-defined job that helps it solve the problems at hand. For instance, this includes tools to work out who is responsible for a given problem, assess its severity against the council's form rules, and then to file the report. The AI model's reasoning capabilities enable it to decide which tool to use and when, but the checks themselves are made by the tools, meaning we could keep the agent's behaviour predictable and testable.
 
 <figure class="text-center">
-  <a href="/assets/images/2026-11-19-hack-for-impact/architecture.png"><img src="/assets/images/2026-11-19-hack-for-impact/architecture.png" alt="Flowchart of a report through Council Triagent: who is responsible, assess severity, file, triage, dashboard" class="img-fluid d-block mx-auto" style="max-width: 550px;"/></a>
+  <a href="/assets/images/2026-11-30-hack-for-impact/architecture.png"><img src="/assets/images/2026-11-30-hack-for-impact/architecture.png" alt="Flowchart of a report through Council Triagent: who is responsible, assess severity, file, triage, dashboard" class="img-fluid d-block mx-auto" style="max-width: 550px;"/></a>
   <figcaption style="font-weight: normal; margin-top: 0.75rem;"><strong>Figure 4:</strong> The journey of a single report through Council Triagent, from the resident's description to the council's dashboard.</figcaption>
 </figure>
 
