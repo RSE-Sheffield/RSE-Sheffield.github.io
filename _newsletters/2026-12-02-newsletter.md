@@ -18,7 +18,7 @@ Welcome to the December 2026 newsletter for the Research Software Community at T
 #### Upcoming Events in Sheffield
 
 - [Evaluating RSE Impact and Scope (ERIS)](https://forms.gle/MJHPFc1gyMg7MnFE7)
-Co-organised by Head of RSE Romain Thomas a 2 day workshop will explore the structure and operating models of RSE teams
+Co-organised by Head of RSE Romain Thomas, a 2 day workshop will explore the structure and operating models of RSE teams
 affects impact and develop a framework for measuring this to aid career progression.
   - **Dates:** 14-15th December 2026
   - **Registration Deadline**: 4th December 2026
